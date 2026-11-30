@@ -9,7 +9,7 @@ import Reveal from '@/components/ui/Reveal';
 export default function StudioIntro() {
     return (
         <section
-            className="pt-6 pb-10 md:pt-8 md:pb-12"
+            className="py-16 md:py-24 border-t border-[var(--border-subtle)]"
             aria-labelledby="studio-heading"
         >
             <div className="container-wide">

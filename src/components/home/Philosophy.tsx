@@ -6,7 +6,7 @@ import Reveal from '@/components/ui/Reveal';
 export default function Philosophy() {
     return (
         <section
-            className="py-8 md:py-12 border-t border-[var(--border-subtle)]"
+            className="py-16 md:py-24 border-t border-[var(--border-subtle)]"
             aria-labelledby="philosophy-heading"
         >
             <div className="container-wide">

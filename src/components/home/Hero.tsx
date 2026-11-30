@@ -104,12 +104,15 @@ export default function Hero() {
 
                     {/* CTAs */}
                     <div className="flex flex-wrap items-center gap-x-8 gap-y-5 motion-safe:animate-[heroFade_1s_ease-out_both] [animation-delay:1100ms]">
-                        <Link href="/projects" className="btn-primary">
+                        <Link
+                            href="/projects"
+                            className="btn-primary !bg-[var(--color-offwhite)] !text-[var(--color-near-black)] hover:!bg-white"
+                        >
                             Explore projects
                         </Link>
 
                         <Link
-                            href="/contact"
+                            href="/contact#project-inquiry"
                             className="editorial-link text-[0.6875rem] uppercase text-[var(--color-offwhite)]"
                         >
                             Start a project

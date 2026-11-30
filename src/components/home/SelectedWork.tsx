@@ -72,13 +72,10 @@ export default function SelectedWork() {
                                             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                                         />
 
-                                        <div className="absolute top-5 left-5 md:top-8 md:left-8 text-white text-[0.625rem] tracking-[0.16em] pointer-events-none">
-                                            PROJECT — 01
-                                        </div>
-
-                                        <div className="absolute bottom-5 right-5 md:bottom-8 md:right-8">
-                                            <span className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[var(--color-near-black)] transition-transform duration-300 group-hover:rotate-45">
-                                                <ArrowUpRight size={19} strokeWidth={1.3} />
+                                        <div className="absolute bottom-6 right-6 md:bottom-10 md:right-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                            <span className="inline-flex items-center gap-2 text-[var(--color-offwhite)] text-[0.6875rem] uppercase tracking-[0.12em]">
+                                                View project
+                                                <ArrowUpRight size={14} strokeWidth={1.4} />
                                             </span>
                                         </div>
                                     </div>
@@ -144,8 +141,11 @@ export default function SelectedWork() {
                                             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                                         />
 
-                                        <div className="absolute top-5 left-5 md:top-8 md:left-8 text-white text-[0.625rem] tracking-[0.16em] pointer-events-none">
-                                            PROJECT — 0{index + 2}
+                                        <div className="absolute bottom-5 left-5 md:bottom-8 md:left-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                            <span className="inline-flex items-center gap-2 text-[var(--color-offwhite)] text-[0.6875rem] uppercase tracking-[0.12em]">
+                                                View project
+                                                <ArrowUpRight size={13} strokeWidth={1.4} />
+                                            </span>
                                         </div>
                                     </div>
 
@@ -198,8 +198,11 @@ export default function SelectedWork() {
                                                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                                             />
 
-                                            <div className="absolute top-5 left-5 md:top-8 md:left-8 text-white text-[0.625rem] tracking-[0.16em] pointer-events-none">
-                                                PROJECT — 04
+                                            <div className="absolute bottom-5 left-5 md:bottom-8 md:left-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                                <span className="inline-flex items-center gap-2 text-[var(--color-offwhite)] text-[0.6875rem] uppercase tracking-[0.12em]">
+                                                    View project
+                                                    <ArrowUpRight size={13} strokeWidth={1.4} />
+                                                </span>
                                             </div>
                                         </div>
                                     </div>

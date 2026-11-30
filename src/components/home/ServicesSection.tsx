@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -88,50 +87,26 @@ export default function ServicesSection() {
   const [active, setActive] = useState(0);
 
   return (
-<section
-  aria-labelledby="services-heading"
-  style={{
-    width: '100%',
-    backgroundColor: '#F4F1EC',
-    paddingTop: "16px",
-paddingBottom: "24px",
-  }}
->
-      {/* Independent narrow container: no dependence on container-wide */}
-
-<div
-  style={{
-    width: '100%',
-    maxWidth: '900px',
-    marginLeft: 'auto',
-    marginRight: 'auto',
-    paddingLeft: '40px',
-    paddingRight: '40px',
-    boxSizing: 'border-box',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    textAlign: 'center',
-  }}
->
-
+    <section
+      aria-labelledby="services-heading"
+      className="w-full bg-[var(--bg-primary)] py-20 md:py-32 border-t border-[var(--border-subtle)]"
+    >
+      <div className="container-wide flex flex-col items-center text-center">
         <div className="flex flex-col items-center text-center">
-          <p className="text-[10px] uppercase tracking-[0.24em] text-[#80786D]">
+          <span className="section-label block mb-4">
             Our expertise
-          </p>
+          </span>
           <h2
             id="services-heading"
-            className="mt-3 max-w-[560px] font-[family-name:var(--font-serif)] text-[clamp(2rem,3vw,2.625rem)] font-normal leading-[1.15] tracking-[-0.025em]"
+            className="max-w-[620px] font-[family-name:var(--font-serif)] text-[clamp(2.4rem,4vw,3.75rem)] font-normal leading-[1.02] tracking-[-0.03em] text-[var(--color-near-black)]"
           >
             Spaces shaped with <em className="font-normal italic">intention.</em>
           </h2>
         </div>
 
-        {/* Sketches retain the original path-by-path drawing effect. */}
-        
-<div className="mt-6 flex h-[190px] items-center justify-center md:mt-8 md:h-[215px]">
-  <div className="relative h-[190px] w-[255px] md:h-[210px] md:w-[280px]">
-
+        {/* Architectural sketch illustration */}
+        <div className="mt-8 flex h-[200px] items-center justify-center md:mt-12 md:h-[230px]">
+          <div className="relative h-[190px] w-[260px] md:h-[220px] md:w-[300px]">
             {services.map((service, index) => (
               <svg
                 key={service.slug}
@@ -142,7 +117,7 @@ paddingBottom: "24px",
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full text-[#948679]"
+                className="pointer-events-none absolute inset-0 h-full w-full text-[var(--color-warm-gray)]"
               >
                 {service.paths.map((path, pathIndex) => (
                   <path
@@ -163,51 +138,44 @@ paddingBottom: "24px",
           </div>
         </div>
 
-        {/* Two deliberate rows; the browser cannot wrap all six into one. */}
-        
-<nav
-  aria-label="Our services"
-  className="mt-6 w-full max-w-[760px] md:mt-8"
->
-  <div className="grid grid-cols-1 justify-items-center gap-y-3 sm:grid-cols-3 sm:gap-x-10 sm:gap-y-5">
-    {services.map((service, index) => (
-      <Link
-        key={service.slug}
-        href={`/services#${service.slug}`}
-        onMouseEnter={() => setActive(index)}
-        onFocus={() => setActive(index)}
-        onClick={() => setActive(index)}
-        className={`inline-block px-3 py-2 text-center text-[14px] leading-[1.7] transition-colors duration-300 ${
-          active === index
-            ? 'text-[#292723]'
-            : 'text-[#81786F] hover:text-[#292723]'
-        }`}
-      >
-        {service.title}
-      </Link>
-    ))}
-  </div>
-</nav>
+        {/* Services Navigation */}
+        <nav
+          aria-label="Our services"
+          className="mt-8 w-full max-w-[820px] md:mt-12"
+        >
+          <div className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-4 sm:grid-cols-3 sm:gap-x-12 sm:gap-y-6">
+            {services.map((service, index) => (
+              <Link
+                key={service.slug}
+                href={`/services#${service.slug}`}
+                onMouseEnter={() => setActive(index)}
+                onFocus={() => setActive(index)}
+                onClick={() => setActive(index)}
+                className={`inline-block px-3 py-2 text-center text-sm md:text-[15px] leading-relaxed transition-colors duration-300 ${
+                  active === index
+                    ? 'text-[var(--color-near-black)] font-medium'
+                    : 'text-[var(--color-taupe)] hover:text-[var(--color-near-black)]'
+                }`}
+              >
+                {service.title}
+              </Link>
+            ))}
+          </div>
+        </nav>
 
-
-        
-<div
-  className="flex w-full justify-center"
-  style={{ marginTop: '24px' }}
->
-  <Link
-    href="/services"
-    className="group inline-flex items-center justify-center gap-3 whitespace-nowrap border-b border-[#A99B8B] pb-3 text-[11px] font-normal uppercase leading-relaxed tracking-[0.16em] text-[#292723] transition-colors duration-300 hover:text-[#8F7E6D]"
-  >
-    <span>Explore all services</span>
-    <ArrowUpRight
-      size={14}
-      strokeWidth={1.3}
-      className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-    />
-  </Link>
-</div>
-
+        <div className="mt-10 md:mt-14 flex w-full justify-center">
+          <Link
+            href="/services"
+            className="editorial-link inline-flex items-center gap-3 text-[0.6875rem] uppercase tracking-[0.14em] text-[var(--color-near-black)]"
+          >
+            <span>Explore all services</span>
+            <ArrowUpRight
+              size={14}
+              strokeWidth={1.4}
+              className="shrink-0"
+            />
+          </Link>
+        </div>
       </div>
     </section>
   );

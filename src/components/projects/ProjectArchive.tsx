@@ -44,21 +44,25 @@ export default function ProjectArchive({ projects }: ProjectArchiveProps) {
 
     return (
         <div className="container-wide">
-            <div className="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-7 border-b border-[var(--border-subtle)]">
-                <div className="flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label="Filter projects by category">
+            <div className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-[var(--border-subtle)] pb-2">
+                <div className="flex items-center gap-x-6 md:gap-x-8 overflow-x-auto no-scrollbar scroll-smooth py-1" role="group" aria-label="Filter projects by category">
                     {categories.map((category) => (
                         <button
                             key={category}
                             type="button"
                             onClick={() => setActiveCategory(category)}
                             aria-pressed={activeCategory === category}
-                            className={`archive-filter relative pb-4 text-xs transition-colors duration-300 ${activeCategory === category ? 'text-[var(--color-near-black)]' : 'text-[var(--color-taupe)] hover:text-[var(--color-near-black)]'}`}
+                            className={`archive-filter relative whitespace-nowrap pb-3 text-[0.6875rem] uppercase tracking-[0.14em] font-medium transition-colors duration-300 ${
+                                activeCategory === category
+                                    ? 'text-[var(--color-near-black)]'
+                                    : 'text-[var(--color-taupe)] hover:text-[var(--color-near-black)]'
+                            }`}
                         >
                             {category}
                         </button>
                     ))}
                 </div>
-                <p className="pb-4 text-xs text-[var(--color-taupe)]" aria-live="polite">
+                <p className="pb-3 text-xs tracking-[0.08em] uppercase text-[var(--color-taupe)] shrink-0" aria-live="polite">
                     {String(visibleProjects.length).padStart(2, '0')} projects
                 </p>
             </div>

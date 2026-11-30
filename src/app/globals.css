@@ -422,18 +422,25 @@ h6 {
   }
 }
 
+/* ─── No Scrollbar Utility ─────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Shared spacing for inner page introductions */
-
-
 .page-intro {
-  padding-top: 108px;
-  padding-bottom: 32px;
+  padding-top: 124px;
+  padding-bottom: 48px;
 }
 
 @media (min-width: 768px) {
   .page-intro {
-    padding-top: 112px;
-    padding-bottom: 40px;
+    padding-top: 148px;
+    padding-bottom: 64px;
   }
 }
 
