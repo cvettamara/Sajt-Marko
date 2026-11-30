@@ -42,7 +42,7 @@ export default function Hero() {
             {/* Background image */}
             <div className="absolute inset-0 z-0 motion-safe:animate-[heroZoom_2.6s_cubic-bezier(0.22,1,0.36,1)_both]">
                 <Image
-                    src="/images/hero.png"
+                    src="/images/hero-v2.png"
                     alt="Dramatic architectural interior with dark wood, concrete, and controlled natural light"
                     fill
                     priority
