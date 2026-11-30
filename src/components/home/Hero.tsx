@@ -4,8 +4,10 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import heroImg from '../../../public/images/hero-v2.png';
 
 export default function Hero() {
+    const [imageLoaded, setImageLoaded] = useState(false);
     const [spotlight, setSpotlight] = useState({
         x: 50,
         y: 50,
@@ -34,19 +36,23 @@ export default function Hero() {
 
     return (
         <section
-            className="relative min-h-[680px] h-svh max-h-[1100px] flex items-end overflow-hidden"
+            className="relative min-h-[680px] h-svh max-h-[1100px] flex items-end overflow-hidden bg-[#11100e]"
             aria-label="Hero"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
         >
             {/* Background image */}
-            <div className="absolute inset-0 z-0 motion-safe:animate-[heroZoom_2.6s_cubic-bezier(0.22,1,0.36,1)_both]">
+            <div className="absolute inset-0 z-0 bg-[#11100e] motion-safe:animate-[heroZoom_2.6s_cubic-bezier(0.22,1,0.36,1)_both]">
                 <Image
-                    src="/images/hero-v2.png"
+                    src={heroImg}
                     alt="Dramatic architectural interior with dark wood, concrete, and controlled natural light"
                     fill
                     priority
-                    className="object-cover"
+                    placeholder="blur"
+                    onLoad={() => setImageLoaded(true)}
+                    className={`object-cover transition-opacity duration-700 ease-out ${
+                        imageLoaded ? 'opacity-100' : 'opacity-0'
+                    }`}
                     sizes="100vw"
                     quality={85}
                 />
